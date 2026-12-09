@@ -1,0 +1,14 @@
+# Debian / Ubuntu / Kubuntu packages used by this setup (install.sh --packages)
+zsh
+zsh-autosuggestions
+kitty
+vim-gtk3
+fzf
+ripgrep
+ranger
+git
+curl
+wl-clipboard
+python3
+flatpak
+starship

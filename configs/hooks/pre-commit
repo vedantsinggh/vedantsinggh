@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# pre-commit — block commits that contain secrets or private files.
+#
+# Installed by install.sh as .git/hooks/pre-commit of this repository.
+# Manual full scan of configs/:   configs/hooks/pre-commit --all
+# Bypass for a false positive (check first!):   git commit --no-verify
+
+set -uo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT" || exit 1
+
+if [[ "${1:-}" == "--all" ]]; then
+  mapfile -t FILES < <(git ls-files -co --exclude-standard -- configs)
+  read_file() { cat -- "$1"; }
+else
+  mapfile -t FILES < <(git diff --cached --name-only --diff-filter=ACMR)
+  read_file() { git show ":$1"; }            # staged content, not working tree
+fi
+
+# File names that must never be committed
+BAD_NAMES='(^|/)(id_[a-z0-9]+(\.pub)?|.*\.(pem|key|p12|pfx|gpg|kdbx|ovpn)|\.env(\..*)?|.*_history|\.histfile|\.netrc|\.pgpass|credentials(\.json)?|hosts\.yml|cookies\.sqlite|logins\.json|key[34]\.db|cert9\.db|places\.sqlite|formhistory\.sqlite|sessionstore.*|.*\.jsonlz4|kwalletrc|.*\.kwl|\.zshrc\.local|\.git-credentials)$'
+
+# Content patterns (ERE). Each one is a strong signal of a secret.
+PATTERNS=(
+  '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+  'gh[pousr]_[A-Za-z0-9]{30,}'
+  'github_pat_[A-Za-z0-9_]{30,}'
+  'sk-[A-Za-z0-9_-]{20,}'
+  'sk-ant-[A-Za-z0-9_-]{20,}'
+  'AKIA[0-9A-Z]{16}'
+  'AIza[0-9A-Za-z_-]{35}'
+  'xox[baprs]-[A-Za-z0-9-]{10,}'
+  'glpat-[A-Za-z0-9_-]{20}'
+  '(api[_-]?key|secret|token|passwd|password)["'"'"' ]*[:=][ "'"'"']*[A-Za-z0-9_/+=-]{16,}'
+  '[A-Za-z0-9._%+-]+@(gmail|yahoo|outlook|hotmail|proton(mail)?|icloud)\.[a-z]{2,}'
+)
+
+fail=0
+for f in "${FILES[@]}"; do
+  [[ -n "$f" ]] || continue
+  if [[ "$f" =~ $BAD_NAMES ]]; then
+    echo "BLOCKED file name: $f"; fail=1; continue
+  fi
+  read_file "$f" 2>/dev/null | grep -qI . || continue   # skip binary/empty files
+  content="$(read_file "$f" 2>/dev/null)" || continue
+  for p in "${PATTERNS[@]}"; do
+    hits="$(grep -nE -- "$p" <<<"$content" | head -3)"
+    if [[ -n "$hits" ]]; then
+      echo "BLOCKED possible secret in $f:"
+      sed 's/^/    /' <<<"$hits" | cut -c1-160
+      fail=1
+    fi
+  done
+done
+
+if ((fail)); then
+  echo
+  echo "Commit stopped. Remove the secret (put it in ~/.zshrc.local or similar),"
+  echo "or, only if it is a false positive: git commit --no-verify"
+  exit 1
+fi
+exit 0

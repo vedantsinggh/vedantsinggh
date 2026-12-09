@@ -1,0 +1,25 @@
+[Added Associations]
+application/json=vim.desktop;
+application/x-docbook+xml=vim.desktop;
+application/x-yaml=vim.desktop;
+text/markdown=vim.desktop;
+text/plain=vim.desktop;
+text/x-cmake=vim.desktop;
+x-scheme-handler/geo=google-maps-geo-handler.desktop;
+x-scheme-handler/http=app.zen_browser.zen.desktop;
+x-scheme-handler/https=app.zen_browser.zen.desktop;
+x-scheme-handler/unityhub=unityhub.desktop;
+
+[Default Applications]
+application/json=vim.desktop;
+application/x-docbook+xml=vim.desktop;
+application/x-yaml=vim.desktop;
+text/markdown=vim.desktop;
+text/plain=vim.desktop;
+text/x-cmake=vim.desktop;
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/geo=google-maps-geo-handler.desktop;
+x-scheme-handler/http=app.zen_browser.zen.desktop;
+x-scheme-handler/https=app.zen_browser.zen.desktop;
+x-scheme-handler/terminal=kitty.desktop
+x-scheme-handler/unityhub=unityhub.desktop

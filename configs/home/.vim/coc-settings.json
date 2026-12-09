@@ -1,0 +1,21 @@
+{
+  "suggest.noselect": true,
+  "suggest.enablePreselect": false,
+  "diagnostic.virtualText": true,
+  "diagnostic.virtualTextCurrentLineOnly": true,
+  "diagnostic.errorSign": "✘",
+  "diagnostic.warningSign": "▲",
+  "diagnostic.infoSign": "●",
+  "diagnostic.hintSign": "·",
+  "coc.preferences.formatOnSave": false,
+  "hover.floatConfig": { "border": true, "rounded": true },
+  "suggest.floatConfig": { "border": true, "rounded": true },
+  "diagnostic.floatConfig": { "border": true, "rounded": true },
+  "workspace.rootPatterns": [".git", "package.json", "pyproject.toml", "compile_commands.json"],
+  "python.analysis.typeCheckingMode": "basic",
+  "clangd.arguments": ["--background-index", "--clang-tidy", "--header-insertion=never"],
+  "Lua.telemetry.enable": false,
+  "json.schemaDownload.trustedDomains": {
+    "https://www.schemastore.org": true
+  }
+}

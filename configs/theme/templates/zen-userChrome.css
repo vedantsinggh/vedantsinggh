@@ -1,0 +1,126 @@
+/* ==========================================================================
+   {{name}} — Zen browser UI theme
+   Same palette as KDE, Kitty, Vim and Starship (configs/theme/palette.conf).
+   Palette: Void {{void}}  Midnight {{midnight}}  Indigo {{indigo}}  Electric {{electric}}
+            Violet {{violet}}  Lavender {{lavender}}  Light {{light}}
+   Loaded because user.js sets toolkit.legacyUserProfileCustomizations.stylesheets.
+   Rollback: delete this file (and userContent.css, user.js), restart Zen.
+   ========================================================================== */
+
+:root {
+  /* Zen core colors */
+  --zen-primary-color: {{violet}} !important;
+  --zen-colors-primary: {{indigo}} !important;
+  --zen-colors-secondary: {{midnight}} !important;
+  --zen-colors-tertiary: {{surface}} !important;
+  --zen-colors-primary-foreground: {{white}} !important;
+  --zen-colors-border: {{violet/0.22}} !important;
+  --zen-colors-border-contrast: {{lavender/0.12}} !important;
+  --zen-colors-hover-bg: {{violet/0.16}} !important;
+  --zen-colors-input-bg: {{surface}} !important;
+  --zen-input-border-color: {{indigo}} !important;
+
+  /* Window background: overrides Zen's per-workspace gradient */
+  --zen-main-browser-background: linear-gradient(160deg, {{surface2}} 0%, {{void}} 55%, {{void}} 100%) !important;
+  --zen-main-browser-background-toolbar: {{void}} !important;
+  --zen-themed-toolbar-bg-transparent: {{void}} !important;
+  --zen-branding-bg: {{void}} !important;
+  --zen-dialog-background: {{surface}} !important;
+  --zen-urlbar-background: {{surface}} !important;
+  --zen-toolbar-element-bg: {{violet/0.10}} !important;
+  --zen-toolbar-element-bg-hover: {{violet/0.20}} !important;
+  --zen-sidebar-themed-icon-fill: {{lavender}} !important;
+
+  /* Firefox toolbar / text */
+  --toolbox-textcolor: {{light}} !important;
+  --toolbar-color: {{light}} !important;
+  --toolbar-bgcolor: {{void}} !important;
+  --toolbar-field-background-color: {{surface}} !important;
+  --toolbar-field-focus-background-color: {{surface2}} !important;
+  --toolbar-field-color: {{light}} !important;
+  --toolbar-field-focus-color: {{white}} !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-border-color: {{violet}} !important;
+  --toolbarbutton-icon-fill: {{light}} !important;
+  --toolbarbutton-background-color-hover: {{violet/0.18}} !important;
+  --toolbarbutton-background-color-active: {{violet/0.28}} !important;
+  --focus-outline-color: {{violet}} !important;
+  --input-border-color: {{indigo}} !important;
+
+  /* Tabs */
+  --tab-selected-bgcolor: {{electric/0.35}} !important;
+  --tab-selected-textcolor: {{white}} !important;
+  --tab-hover-background-color: {{violet/0.14}} !important;
+  --tab-loading-fill: {{lavender}} !important;
+
+  /* URL bar dropdown */
+  --urlbarView-highlight-background: {{electric}} !important;
+  --urlbarView-highlight-color: {{white}} !important;
+  --urlbarView-separator-color: {{violet/0.22}} !important;
+  --urlbar-box-bgcolor: {{surface}} !important;
+  --urlbar-box-hover-bgcolor: {{midnight}} !important;
+  --urlbar-box-focus-bgcolor: {{midnight}} !important;
+
+  /* Menus, panels, popups */
+  --arrowpanel-background: {{surface}} !important;
+  --arrowpanel-color: {{light}} !important;
+  --arrowpanel-border-color: {{violet/0.30}} !important;
+  --panel-separator-color: {{violet/0.22}} !important;
+  --panel-item-hover-bgcolor: {{violet/0.18}} !important;
+  --panel-item-active-bgcolor: {{violet/0.28}} !important;
+  --menu-background-color: {{surface}} !important;
+  --menu-color: {{light}} !important;
+  --menu-border-color: {{violet/0.30}} !important;
+  --menuitem-hover-background-color: {{indigo}} !important;
+  --menuitem-disabled-hover-background-color: {{violet/0.08}} !important;
+  --sidebar-background-color: {{void}} !important;
+  --sidebar-text-color: {{light}} !important;
+
+  /* Buttons */
+  --button-primary-bgcolor: {{electric}} !important;
+  --button-primary-hover-bgcolor: {{electricb}} !important;
+  --button-primary-active-bgcolor: {{violet}} !important;
+  --button-primary-color: {{white}} !important;
+  --button-background-color: {{midnight}} !important;
+  --button-background-color-hover: {{indigo}} !important;
+  --button-text-color: {{light}} !important;
+
+  accent-color: {{violet}} !important;
+}
+
+/* Selected text in the UI (URL bar, inputs) */
+::selection {
+  background-color: {{electric}} !important;
+  color: {{white}} !important;
+}
+
+/* Native context menus */
+menupopup, panel {
+  --panel-background: {{surface}} !important;
+  --panel-color: {{light}} !important;
+  --panel-border-color: {{violet/0.30}} !important;
+}
+
+/* Active tab: subtle violet edge so it reads without neon */
+.tabbrowser-tab[selected] .tab-background {
+  box-shadow: inset 0 0 0 1px {{violet/0.45}} !important;
+}
+
+/* Workspace / sidebar icons */
+#zen-workspaces-button,
+.zen-workspace-button {
+  color: {{lavender}} !important;
+}
+
+/* Zen sets each workspace's gradient inline on these elements (ZenGradientGenerator).
+   Override here so every workspace uses the palette background. */
+#zen-browser-background,
+#zen-toolbar-background,
+.zen-toolbar-background {
+  --zen-main-browser-background: linear-gradient(160deg, {{surface2}} 0%, {{void}} 55%, {{void}} 100%) !important;
+  --zen-main-browser-background-old: linear-gradient(160deg, {{surface2}} 0%, {{void}} 55%, {{void}} 100%) !important;
+  --zen-main-browser-background-toolbar: {{void}} !important;
+  --zen-main-browser-background-toolbar-old: {{void}} !important;
+  --zen-background-opacity: 1 !important;
+  --zen-grainy-background-opacity: 0 !important;
+}

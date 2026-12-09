@@ -1,0 +1,13 @@
+# Fedora packages (install.sh --packages)
+zsh
+zsh-autosuggestions
+kitty
+vim-X11
+fzf
+ripgrep
+ranger
+git
+curl
+wl-clipboard
+python3
+flatpak

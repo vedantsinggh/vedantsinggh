@@ -1,0 +1,14 @@
+# Arch packages (install.sh --packages)
+zsh
+zsh-autosuggestions
+kitty
+gvim
+fzf
+ripgrep
+ranger
+git
+curl
+wl-clipboard
+python
+flatpak
+starship

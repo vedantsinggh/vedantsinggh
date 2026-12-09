@@ -1,0 +1,13 @@
+[Plugins]
+baloosearchEnabled=true
+browserhistoryEnabled=false
+helprunnerEnabled=false
+krunner_appstreamEnabled=false
+krunner_bookmarksrunnerEnabled=false
+krunner_charrunnerEnabled=false
+krunner_colorsEnabled=false
+krunner_dictionaryEnabled=false
+org.kde.datetimeEnabled=false
+
+[Plugins][Favorites]
+plugins=krunner_sessions,krunner_services,krunner_systemsettings

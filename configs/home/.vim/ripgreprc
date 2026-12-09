@@ -1,0 +1,15 @@
+# ripgrep config used only inside Vim (set via $RIPGREP_CONFIG_PATH in plugins.vim).
+# Applies to :Files, :Rg and <Space>fw. .gitignore is still respected.
+--hidden
+--follow
+--smart-case
+--glob=!.git/
+--glob=!node_modules/
+--glob=!.venv/
+--glob=!venv/
+--glob=!__pycache__/
+--glob=!dist/
+--glob=!build/
+--glob=!.cache/
+--glob=!.next/
+--glob=!target/

@@ -1,0 +1,54 @@
+/* {{name}} — Zen internal pages (new tab, about:preferences, about:addons, …).
+   Websites are NOT restyled. Rollback: delete this file and restart Zen. */
+
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: {{void}} !important;
+    --in-content-page-color: {{light}} !important;
+    --in-content-text-color: {{light}} !important;
+    --in-content-deemphasized-text: {{lavender}} !important;
+    --in-content-box-background: {{surface}} !important;
+    --in-content-box-background-odd: {{surface2}} !important;
+    --in-content-box-border-color: {{violet/0.25}} !important;
+    --in-content-border-color: {{violet/0.25}} !important;
+    --in-content-item-hover: {{violet/0.16}} !important;
+    --in-content-item-selected: {{electric}} !important;
+    --in-content-item-selected-text: {{white}} !important;
+    --in-content-accent-color: {{violet}} !important;
+    --in-content-accent-color-active: {{lavender}} !important;
+    --in-content-primary-button-background: {{electric}} !important;
+    --in-content-primary-button-background-hover: {{electricb}} !important;
+    --in-content-primary-button-background-active: {{violet}} !important;
+    --in-content-primary-button-text-color: {{white}} !important;
+    --in-content-button-background: {{midnight}} !important;
+    --in-content-button-background-hover: {{indigo}} !important;
+    --in-content-link-color: {{lavender}} !important;
+    --in-content-link-color-hover: {{light}} !important;
+    --zen-colors-primary: {{indigo}} !important;
+    --zen-colors-secondary: {{midnight}} !important;
+    --zen-colors-tertiary: {{surface}} !important;
+    --zen-primary-color: {{violet}} !important;
+    --background-color-box: {{surface}} !important;
+    --background-color-canvas: {{void}} !important;
+    --text-color: {{light}} !important;
+    --text-color-deemphasized: {{lavender}} !important;
+    --border-color: {{violet/0.25}} !important;
+    --color-accent-primary: {{violet}} !important;
+    --color-accent-primary-hover: {{lavender}} !important;
+    --link-color: {{lavender}} !important;
+    accent-color: {{violet}} !important;
+  }
+  ::selection { background-color: {{electric}} !important; color: {{white}} !important; }
+}
+
+/* New tab / home */
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank") {
+  :root, body {
+    --newtab-background-color: {{void}} !important;
+    --newtab-background-color-secondary: {{surface}} !important;
+    --newtab-text-primary-color: {{light}} !important;
+    --newtab-text-secondary-color: {{lavender}} !important;
+    --newtab-primary-action-background: {{violet}} !important;
+    background-color: {{void}} !important;
+  }
+}
